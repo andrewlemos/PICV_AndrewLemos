@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Caso utilize este trabalho, cite o projeto conforme os dados abaixo."
+title: "Controle de Qualidade, Homogeneização e Análise de Séries Meteorológicas do CEPAGRI/UNICAMP"
+type: software
+authors:
+  - family-names: Lemos
+    given-names: Andrew Filipe Moreira
+    affiliation: "PICV — CEPAGRI/UNICAMP"
+repository-code: "https://github.com/andrewlemos/PICV_AndrewLemos"
+keywords:
+  - meteorologia
+  - climatologia
+  - controle de qualidade
+  - homogeneizacao
+  - series temporais
+  - ciencia de dados

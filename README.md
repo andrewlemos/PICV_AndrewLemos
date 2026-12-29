@@ -1,233 +1,206 @@
 # Controle de Qualidade, Homogeneização e Análise de Séries Meteorológicas do CEPAGRI/UNICAMP
 
-Repositório do projeto de **Iniciação Científica Voluntária (PICV)** vinculado ao **Centro de Pesquisas Meteorológicas e Climáticas Aplicadas à Agricultura (CEPAGRI)** da **Universidade Estadual de Campinas (UNICAMP)**.
+Projeto de Iniciação Científica Voluntária (PICV 2026–2027), desenvolvido no Centro de Pesquisas Meteorológicas e Climáticas Aplicadas à Agricultura (CEPAGRI) da Universidade Estadual de Campinas (UNICAMP).
 
----
+## Identificação
 
-##  Sobre o Projeto
+| Informação | Descrição |
+|---|---|
+| Pesquisador | Andrew Filipe Moreira Lemos |
+| Orientadora | Profa. Dra. Ana Maria Heuminski de Ávila |
+| Coorientador | Me. Bruno Kabke Bainy |
+| Instituição | CEPAGRI/UNICAMP |
+| Localização | Campinas, São Paulo, Brasil |
+| Período histórico | 1989–2025 |
+| Situação | Fase 05 encerrada computacionalmente; preparação da Fase 06 |
 
-Este trabalho tem como foco a **recuperação, o controle de qualidade e a análise de dados meteorológicos de superfície** da estação do CEPAGRI/UNICAMP.
+## Sobre a pesquisa
 
-O objetivo principal é consolidar uma base de dados meteorológicos tratada e consistente a partir dos registros originais, avaliando possíveis quebras na série temporal — como a mudança de sítio da estação em maio de 2013 — e permitindo estudos futuros sobre **tendências climáticas e eventos extremos em Campinas-SP**.
+O projeto investiga a qualidade, a consistência física, a continuidade temporal e a homogeneidade das séries meteorológicas históricas da estação do CEPAGRI/UNICAMP.
 
-###  Equipe
+A abordagem integra meteorologia, climatologia, ciência de dados, estatística aplicada, engenharia de software e aprendizado de máquina.
 
-* **Aluno:** Andrew Filipe Moreira Lemos
-* **Orientadora:** Profª. Drª. Ana Maria H. de Avila
-* **Coorientador:** Me. Bruno Kabke Bainy
+## Objetivos
 
----
+- Realizar controle de qualidade físico e climatológico.
+- Investigar falhas observacionais, instrumentais e metodológicas.
+- Avaliar a comparabilidade entre observações convencionais e automáticas.
+- Identificar possíveis descontinuidades não climáticas.
+- Investigar métodos de homogeneização.
+- Recuperar lacunas mediante procedimentos cientificamente justificáveis.
+- Caracterizar sazonalidade e variabilidade interanual.
+- Investigar tendências climáticas e eventos extremos.
+- Comparar séries originais, tratadas e homogeneizadas.
+- Disponibilizar produtos científicos rastreáveis, respeitando as condições institucionais aplicáveis.
 
-##  Arquivos Disponíveis
+## Arquitetura metodológica
 
-| Arquivo                                                | Descrição                                                                                                               |
-| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| `dados_processados_EMA_2013a18.xlsx`                   | Registros originais da Estação Meteorológica Automática (EMA) referentes ao período de maio de 2013 a dezembro de 2018. |
-| `Dados_Processados_EMA_2019a2025 .xlsx`                | Registros originais da EMA referentes ao período de janeiro de 2019 a dezembro de 2025.                                 |
-| `inventário_manutencoes_EMA (1).xlsx`                  | Histórico cronológico de intervenções, calibrações e substituições de sensores da estação.                              |
-| `Gabriela_Trindade_Mensais1989a2023 (1).xlsx`          | Compilação histórica preliminar utilizada como referência externa comparativa.                                          |
-| `PICV_Andrew_Lemos_CEPAGRI_UNICAMP_final_hist (1).pdf` | Documento formal contendo a proposta e o cronograma do projeto de pesquisa.                                             |
-
----
-
-##  Etapa Concluída: Padronização e Fusão da Série Subdiária
-
-Foi desenvolvido e executado um pipeline para a **ingestão e unificação dos dados brutos**, com resolução temporal de **10 minutos**, abrangendo o período de **2013 a 2025**.
-
-###  Scripts
-
-* **Padronização e fusão:** `Padronização e Fusão das Séries Temporais.py`
-* **Arquivo gerado:** `ema_campinas_10min_2013_2025_bruta.parquet`
-* **Inspeção estrutural:** `inspecionar_parquet.py`
-* **Fatiador e exportador CLI:** `exportar_amostra.py` — extrai recortes temporais parametrizados via terminal em `.xlsx` ou `.csv`.
-
-###  Principais Ações Realizadas
-
-1. **Reconstrução dos carimbos de data e hora**
-
-   Reconstrução dos registros temporais a partir do padrão utilizado pelos sistemas Campbell Scientific:
-
-   `Ano + Dia Juliano + HoraMinuto`
-
-   O processamento também trata as ocorrências de `2400h` e elimina inconsistências residuais provenientes das planilhas originais.
-
-2. **Harmonização das variáveis**
-
-   Padronização dos diferentes nomes utilizados para as mesmas variáveis meteorológicas, por exemplo:
-
-   * `T` → `temperatura`
-   * `Temperatura (°C)` → `temperatura`
-   * `UR` → `umidade_relativa`
-   * `Umidade relativa (%)` → `umidade_relativa`
-
-   O resultado utiliza um **esquema canônico em `snake_case`**.
-
-3. **Regularização da série temporal**
-
-   As observações são alinhadas em um índice temporal contínuo com intervalo regular de **10 minutos**, utilizando `pd.date_range`.
-
-   Dessa forma, os períodos sem observações ficam explicitamente representados como `NaN`, permitindo que as falhas da série sejam identificadas e posteriormente submetidas às etapas de controle de qualidade.
-
----
-
-##  Como Executar
-
-### 1. Requisitos
-
-O projeto requer **Python 3.10+** e as seguintes bibliotecas para manipulação e serialização dos dados:
-
-* `pandas`
-* `openpyxl`
-* `pyarrow`
-
-Instale as dependências com:
-
-```powershell
-pip install pandas openpyxl pyarrow
+```mermaid
+flowchart TD
+    A["Dados originais"] --> B["Inventário e auditoria temporal"]
+    B --> C["Investigação de metadados"]
+    C --> D["Padronização"]
+    D --> E["Controle de qualidade"]
+    E --> F["Integração e recuperação histórica"]
+    F --> G["Produtos climatológicos"]
+    G --> H["Análise exploratória"]
+    H --> I["Comparação instrumental"]
+    I --> J["Homogeneização e sensibilidade"]
+    J --> K["Tendências e extremos"]
+    K --> L["Consolidação científica"]
 ```
 
-### 2. Gerar a Base Parquet Unificada
+A metodologia prioriza a preservação das observações válidas e a recuperação na resolução temporal original quando cientificamente sustentada.
 
-Execute o pipeline principal de ingestão e limpeza temporal:
+## Planejamento
 
-```powershell
-python "Padronização e Fusão das Séries Temporais.py"
-```
+| Fase | Descrição | Situação |
+|---|---|---|
+| 01 | Inventário e organização | Encerrada computacionalmente |
+| 02 | Auditoria temporal | Encerrada computacionalmente |
+| 03 | Investigação de metadados | Encerrada computacionalmente |
+| 04 | Padronização dos dados | Encerrada computacionalmente |
+| 05 | Controle de qualidade e integração histórica | Encerrada computacionalmente |
+| 06 | Análise exploratória climatológica | Próxima etapa |
+| 07 | Comparação convencional e automática | Planejada |
+| 08 | Homogeneização | Parcialmente antecipada na Fase 05 |
+| 09 | Preenchimento de lacunas | Amplamente antecipada na Fase 05 |
+| 10 | Análise de tendências | Planejada |
+| 11 | Análise de eventos extremos | Planejada |
+| 12 | Consolidação científica | Planejada |
 
-O processamento gera o arquivo colunar comprimido:
+## Resultados consolidados da Fase 05
+
+Encerramento computacional registrado em 11/12/2026 pela célula C226.
+
+| Indicador | Resultado |
+|---|---:|
+| Período histórico | 1989–2025 |
+| Anos | 37 |
+| Meses | 444 |
+| Dias | 13.514 |
+| Variáveis principais | 6 |
+| Valores diários por produto | 81.084 |
+| Recuperações complementares | 499 |
+| Lacunas diárias remanescentes | 0 |
+| Cobertura dos produtos diários | 100% |
+| Validações C225–C226 | 263/263 |
+| Arquivos íntegros no manifesto C226 | 39/39 |
+| Produtos climatológicos | 3 |
+
+### Recuperações complementares
+
+| Variável | Valores recuperados |
+|---|---:|
+| Temperatura mínima | 34 |
+| Temperatura média | 46 |
+| Temperatura máxima | 32 |
+| Umidade relativa mínima | 186 |
+| Umidade relativa máxima | 168 |
+| Precipitação | 33 |
+| Total | 499 |
+
+Esses resultados incluem observações recuperadas e estimativas. A cobertura integral dos produtos diários não significa que toda a série seja instrumentalmente observada, nem demonstra cobertura integral da série subdiária ou homogeneidade climatológica absoluta.
+
+## Produtos climatológicos
+
+| Produto | Classificação | Finalidade |
+|---|---|---|
+| Integrado | Primário | Referência principal das análises climatológicas |
+| Homogeneizado conservador | Complementar | Análise de sensibilidade aos ajustes conservadores |
+| Homogeneizado experimental | Experimental | Análise de sensibilidade às transformações adicionais de umidade relativa |
+
+Os três produtos possuem representações diária, mensal e anual, em CSV e Parquet, preservadas no ambiente científico local.
+
+## Estrutura do repositório
 
 ```text
-ema_campinas_10min_2013_2025_bruta.parquet
+PICV_AndrewLemos/
+├── config/
+├── data/
+├── metadata/
+├── notebooks/
+│   ├── 01_data_inventory.ipynb
+│   ├── 02_temporal_audit.ipynb
+│   ├── 03_metadata_analysis.ipynb
+│   ├── 04_data_standardization.ipynb
+│   ├── 05_quality_control.ipynb
+│   └── 1_Aquisicao_CIIAGRO.ipynb
+├── scripts/
+│   ├── exportacao/
+│   └── presentations/
+├── src/
+├── templates/
+├── .gitignore
+├── .gitattributes
+├── CHANGELOG.md
+├── CITATION.cff
+├── requirements.txt
+└── README.md
 ```
 
-### 3. Inspecionar a Integridade dos Dados
+## Ambiente computacional
 
-Para auditar rapidamente os tipos de dados, o total de registros faltantes (`NaN`) e estatísticas descritivas básicas no terminal:
+O projeto utiliza Python, Jupyter, bibliotecas de manipulação de dados, estatística, visualização científica e aprendizado de máquina.
+
+### Preparação do ambiente
 
 ```powershell
-python inspecionar_parquet.py
+git clone https://github.com/andrewlemos/PICV_AndrewLemos.git
+cd PICV_AndrewLemos
+
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m jupyter lab
 ```
 
-### 4. Exportar Amostras e Séries Históricas
+A execução integral depende dos dados institucionais, metadados, modelos e produtos intermediários mantidos no ambiente local.
 
-O script `exportar_amostra.py` permite **fatiar qualquer janela temporal da base bruta diretamente pela linha de comando**, sem necessidade de editar o código-fonte.
+Os notebooks publicados foram preparados sem suas saídas de execução originais.
 
-O resultado pode ser exportado em formato tabular para **validações externas, inspeções ou análises pontuais**.
+## Rastreabilidade científica
 
-#### Parâmetros Disponíveis
+A pesquisa utiliza manifestos, registros de proveniência, hashes SHA-256, validações automatizadas e documentação metodológica para assegurar a rastreabilidade das intervenções.
 
-| Argumento        | Tipo        | Descrição                                              | Exemplo              |
-| ---------------- | ----------- | ------------------------------------------------------ | -------------------- |
-| `-i`, `--inicio` | Obrigatório | Data/hora inicial (`YYYY-MM-DD` ou `YYYY-MM-DD HH:MM`) | `2024-01-01`         |
-| `-f`, `--fim`    | Obrigatório | Data/hora final (`YYYY-MM-DD` ou `YYYY-MM-DD HH:MM`)   | `2024-12-31`         |
-| `--formato`      | Opcional    | Formato de saída: `xlsx` (padrão) ou `csv`             | `--formato csv`      |
-| `-o`, `--saida`  | Opcional    | Nome personalizado do arquivo gerado                   | `-o serie_2024.xlsx` |
+Referências locais da Fase 05:
 
-> **Nota:** Para recortes volumosos com mais de **1.048.576 linhas**, utilize obrigatoriamente `--formato csv`, respeitando o limite físico de linhas das planilhas do Excel.
+- `metadata/quality_control/revisao_complementar/encerramento/`
+- `data/01_intermediate/fase05_quality_control/revisao_complementar/produtos_finais/`
 
-Os arquivos CSV são gravados com:
+Os registros originais de execução e os produtos científicos integrais não são automaticamente distribuídos pelo GitHub.
 
-* codificação `utf-8-sig`;
-* delimitador `;`;
-* vírgula como separador decimal.
+## Limitações
 
-Essa configuração proporciona compatibilidade direta com versões em português do **Microsoft Excel** e do **LibreOffice Calc**.
+- A homogeneidade climatológica integral ainda não foi demonstrada.
+- Persistem incertezas sobre a origem instrumental de parte dos registros históricos.
+- Alterações metodológicas e instrumentais podem influenciar a interpretação das séries.
+- As reconstruções devem ser consideradas na avaliação de tendências e extremos.
+- O modelo subdiário avaliado na C171 não satisfez o protocolo original de aprovação.
+- Os resultados permanecem sujeitos à revisão acadêmica.
 
-### Exemplos de Uso no PowerShell
+## Próxima etapa
 
-#### Exportar um ano completo em Excel (`.xlsx`)
+A Fase 06 será dedicada à análise exploratória climatológica da série histórica de 1989–2025, contemplando estatística descritiva, sazonalidade, variabilidade interanual, anomalias e análises de sensibilidade.
 
-```powershell
-python exportar_amostra.py -i 2024-01-01 -f 2024-12-31
-```
+## Acesso aos dados e licenciamento
 
-#### Exportar um mês específico em CSV (`.csv`)
+A disponibilização do código não implica autorização automática para redistribuição dos dados meteorológicos institucionais, produtos derivados ou documentos acadêmicos.
 
-```powershell
-python exportar_amostra.py -i 2023-10-01 -f 2023-10-31 --formato csv
-```
+O acesso aos dados deve observar as condições estabelecidas pelo CEPAGRI/UNICAMP e pelos responsáveis pelo projeto.
 
-#### Exportar um evento extremo com intervalo horário e nome personalizado
+Não se presume licença aberta para o conteúdo deste repositório.
 
-```powershell
-python exportar_amostra.py -i "2024-01-15 00:00" -f "2024-01-15 23:50" -o tempestade_15jan.xlsx
-```
+## Citação
 
-#### Consultar o manual de ajuda integrado
+LEMOS, Andrew Filipe Moreira. Controle de Qualidade, Homogeneização e Análise de Séries Meteorológicas do CEPAGRI/UNICAMP (Campinas-SP). Projeto de Iniciação Científica Voluntária, Universidade Estadual de Campinas, 2026–2027. Trabalho em desenvolvimento.
 
-```powershell
-python exportar_amostra.py --help
-```
+## Instituição
 
----
+Centro de Pesquisas Meteorológicas e Climáticas Aplicadas à Agricultura — CEPAGRI
 
-##  Estrutura do Processamento
+Universidade Estadual de Campinas — UNICAMP
 
-O fluxo atual do projeto pode ser representado da seguinte forma:
-
-```text
-Dados originais
-      │
-      ▼
-┌─────────────────────────┐
-│ Ingestão das planilhas  │
-└────────────┬────────────┘
-             │
-             ▼
-┌─────────────────────────┐
-│ Reconstrução temporal   │
-└────────────┬────────────┘
-             │
-             ▼
-┌─────────────────────────┐
-│ Padronização das        │
-│ variáveis               │
-└────────────┬────────────┘
-             │
-             ▼
-┌─────────────────────────┐
-│ Regularização em        │
-│ intervalos de 10 min    │
-└────────────┬────────────┘
-             │
-             ▼
-┌─────────────────────────┐
-│ Base Parquet bruta      │
-│ 2013–2025               │
-└────────────┬────────────┘
-             │
-             ▼
-┌─────────────────────────┐
-│ Inspeção e auditoria    │
-│ estrutural              │
-└────────────┬────────────┘
-             │
-             ▼
-┌─────────────────────────┐
-│ Exportação de recortes  │
-│ temporais via CLI       │
-└─────────────────────────┘
-```
-
----
-
-##  Próximas Etapas
-
-As próximas etapas do projeto incluem:
-
-* Controle de qualidade dos dados meteorológicos;
-* Identificação e tratamento de valores discrepantes;
-* Avaliação de falhas e períodos sem observações;
-* Investigação de alterações instrumentais e de sítio;
-* Homogeneização das séries temporais;
-* Análise estatística e climatológica;
-
----
-
-##  Instituição
-
-**Centro de Pesquisas Meteorológicas e Climáticas Aplicadas à Agricultura — CEPAGRI**
-
-**Universidade Estadual de Campinas — UNICAMP**
-
-Campinas — São Paulo — Brasil
+Campinas — São Paulo — Brasil.

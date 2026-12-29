@@ -1,10 +1,107 @@
-﻿# Arquivos de trava do Office/LibreOffice
-.~lock*
-
-# Cache do Python
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
 
 # Ambientes virtuais
-venv/
 .venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+.jupyter/
+.ipython/
+
+# Seguranca
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*credentials*
+*service_account*
+*service-account*
+*secret*
+*api_key*
+
+# Dados e metadados institucionais
+data/*
+!data/README.md
+
+metadata/*
+!metadata/README.md
+
+references/
+legacy/
+outputs/
+logs/
+figures/
+reports/
+archive/
+backups/
+backup/
+temp/
+tmp/
+
+# Dados de pesquisa
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.xlsm
+*.parquet
+*.arrow
+*.feather
+*.nc
+*.grib
+*.grib2
+*.h5
+*.hdf5
+*.db
+*.sqlite
+*.pkl
+*.pickle
+*.joblib
+
+# Documentos sujeitos a revisao
+*.pdf
+*.docx
+*.pptx
+
+# Arquivos compactados
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# Sistema operacional e IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Temporarios
+*.tmp
+*.bak
+*.old
+*.log
+~$*
+
+# Builds
+build/
+dist/
+node_modules/
+
+# Auditorias locais
+gitleaks-report*
+auditoria_historico*
+manifesto_publicacao_codigo*
